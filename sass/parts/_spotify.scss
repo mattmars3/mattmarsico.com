@@ -14,11 +14,10 @@
 
 .top-songs-item {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-
-  flex: 1;
   min-width: 0;
 }
 
@@ -27,8 +26,13 @@
 }
 
 .top-songs-item a {
+  display: block;
+  width: 100%;
   white-space: nowrap;
-  text-overflow: clip;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  border: none; // overwrite usual link underlining since it makes this too busy
 }
 
 @media only screen and (max-width: 30em) {

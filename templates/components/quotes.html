@@ -1,8 +1,22 @@
-{% component quotes() %}
-  <div 
-    hx-get="https://mattmarsico.com/api/quote"
-    hx-trigger="load"
-    hx-swap="outerHTML"
-  ><p>Loading a quote...</p>
-  </div>
+{% component quotes(config) %}
+  {% if config.mode == "serve" %}
+    <div class="quote-wrapper">
+      <h1>Some Quotes I Like</h1>
+      <div class="quote-container">
+        <p class="quote-body">
+          "I'd rather run the other way than stay and see, the smoke and who's still standing when it clears"
+        </p>
+        <p class="quote-attribution">
+          Over My Head (Cable Car) - The Fray
+        </p>
+      </div>
+    </div>
+  {% else %}
+    <div 
+      hx-get="https://mattmarsico.com/api/quote"
+      hx-trigger="load"
+      hx-swap="outerHTML"
+    ><p>Loading a quote...</p>
+    </div>
+  {% endif %}
 {% endcomponent quotes %}

@@ -1,8 +1,31 @@
-{% component spotify() %}
-  <div 
-    hx-get="https://mattmarsico.com/api/top-tracks"
-    hx-trigger="load"
-    hx-swap="outerHTML"
-  ><p>Loading top tracks...</p>
-  </div>
+{% component spotify(config) %}
+  {% if config.mode == "serve" %}
+    <div class="top-songs">
+      <h1>Top Songs of the Month</h1>
+      <div class="top-songs-item-list">
+        <div class="top-songs-item">
+            <img src="https://i.scdn.co/image/ab67616d0000b273483c3d93af76b1f635f9dc7d">
+            <a href="https://open.spotify.com/track/4L2S9GbwEgwfSbHjTCvNQX">Say Hello 2 Heaven</a>
+            <a href="https://open.spotify.com/artist/0iHb0mCbqZTYeb4y9Pirrd">Temple Of The Dog</a>
+        </div>
+        <div class="top-songs-item">
+            <img src="https://i.scdn.co/image/ab67616d0000b273480f135db3f0c9dffa2b65c8">
+            <a href="https://open.spotify.com/track/7Gj2Jo1q6vq9beFqzwvQN1">Straight, No Chaser - Remastered</a>
+            <a href="https://open.spotify.com/artist/78SHxLdtysAXgywQ4vE0Oa">Bush</a>
+        </div>
+        <div class="top-songs-item">
+            <img src="https://i.scdn.co/image/ab67616d0000b273c9703979ebcc156cebd0e2c4">
+            <a href="https://open.spotify.com/track/6Ok4D4w117mSi9OP8tmrpg">Always Somewhere</a>
+            <a href="https://open.spotify.com/artist/27T030eWyCQRmDyuvr1kxY">Scorpions</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div 
+      hx-get="https://mattmarsico.com/api/top-tracks"
+      hx-trigger="load"
+      hx-swap="outerHTML"
+    ><p>Loading top tracks...</p>
+    </div>
+  {% endif %}
 {% endcomponent spotify %}
