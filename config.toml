@@ -43,7 +43,7 @@ include_content = true
 [extra]
 author = "Matt Marsico"
 github = "https://github.com/mattmars3/mattmarsico.com"
-git = "https://git.mattmarsico.com/"
+git = "https://git.mattmarsico.com/explore/repos"
 linkedin = "https://www.linkedin.com/in/matt-marsico-b050b2274"
 # fediverse.creator = "@username@my.instance.example.com"
 # fediverse.rel_me = "https://my.instance.example.com/@username"
