@@ -12,16 +12,18 @@
   align-items: stretch;
 }
 
-
-.top-songs-item img {
-  width: 90%;
-}
-
 .top-songs-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.top-songs-item img {
+  width: 90%;
 }
 
 .top-songs-item a {
